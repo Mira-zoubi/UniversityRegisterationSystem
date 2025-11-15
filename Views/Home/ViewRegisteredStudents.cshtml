@@ -1,0 +1,26 @@
+﻿
+@{
+}
+
+@model List<ContosoUni.Models.Enrollments>
+
+
+<table class="table">
+
+    <thead>
+    <th> Registered Student Id</th>
+    <th> Redistered Student Course Id</th>
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                <td> @item.StudentsId</td>
+                <td> @item.CoursesId</td>
+            </tr>
+        }
+    </tbody>
+</table>

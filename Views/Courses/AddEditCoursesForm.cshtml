@@ -1,0 +1,25 @@
+﻿
+@{
+}
+@model ContosoUni.Models.Courses
+<h1> Add Courses for the Students </h1>
+
+
+
+<form asp-action="Courses">
+
+
+
+    <input type="number" asp-for=" CoursesId" hidden />
+
+    <label> Title </label>
+    <input type="text" asp-for="Title" />
+
+
+    <label> Credits </label>
+    <input type="number" asp-for="Credits" />
+
+    <button type="submit"> Submit</button>
+
+
+</form>

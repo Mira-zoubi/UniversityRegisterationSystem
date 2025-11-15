@@ -1,0 +1,34 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Al-Hussien Technical University</h1>
+    <img src="~/Images/HTU.png" alt="Header HTU Image" />
+    <div>
+        <h2> Welcome to Al-Hussien Technical University </h2>
+        <p> At HTU, we redefine STEM education in Jordan, blending academics with hands-on experiences to prepare future leaders for dynamic industries. Driven by innovation, sustainability, and employability, HTU empowers students to shape the real world.</p>
+    </div>
+
+    <div>
+        <h1> What We Offer At HTU:</h1>
+    </div>
+    <div class="d-flex justify-content-center gap-5">
+        <div>
+            <img class="htu-icon" src="~/Images/Innovation.webp" alt="Innovation HTU Image" />
+            <p class="htu-words"> Innovation </p>
+
+        </div>
+
+        <div>
+            <img class="htu-icon" src="~/Images/Creativity.webp" alt="Creativity HTU Image" />
+            <p class="htu-words">Creativity </p>
+        </div>
+
+        <div>
+            <img class="htu-icon" src="~/Images/Accounatbility.jpg" alt="Accountability HTU Image" />
+            <p class="htu-words"> Accountability </p>
+        </div>
+    </div>
+</div>
+<a asp-controller="Home" asp-action="ViewRegisteredStudents" >View Registered Students</a>

@@ -1,0 +1,21 @@
+﻿
+@{
+}
+@model ContosoUni.Models.Students
+
+<form asp-controller="Students" asp-action="AddEditStudent">
+
+
+    <input type="number" hidden asp-for="StudentsId" />
+
+    <label> First Name:</label>
+    <input type="text" asp-for="FirstName" />
+
+
+    <label> Last Name:</label>
+    <input type="text" asp-for="LastName" />
+
+
+
+    <button type="submit"> Submit</button>
+</form>

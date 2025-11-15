@@ -1,0 +1,54 @@
+﻿
+@{
+}
+
+
+@model List<Courses>
+
+
+    <div>
+        <h1> Add Courses to the System </h1>
+
+        <a class="btn btn-primary" asp-controller="Courses" asp-action="AddEditCoursesForm"> Add Courses </a>
+    </div>
+
+    <br />
+    <br />
+    <hr />
+    <br />
+    <br />
+
+    <table class="table">
+
+        <thead>
+        <th> Course Id:</th>
+        <th> Course Title:</th>
+        <th> Course Credits:</th>
+        </thead>
+
+        <tbody>
+
+            @foreach (var course in Model)
+            {
+                <tr>
+                    <td> @course.CoursesId</td>
+                    <td> @course.Title</td>
+                    <td> @course.Credits</td>
+
+
+
+                    <td>
+                        <a asp-controller="Courses" asp-action="AddEditCoursesForm" asp-route-id="@course.CoursesId"> Edit |</a>
+
+                        <a asp-controller="Courses" asp-action="DeleteCourse" asp-route-id="@course.CoursesId"> Delete </a>
+                    </td>
+
+                    <td>
+                        <a asp-controller="Courses" asp-action="Index" asp-route-id="@course.CoursesId"> Enroll</a>
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+    </table>
