@@ -3,10 +3,11 @@
 
 <table>
     @foreach (var course in Model)
-    {
+        {
         <tr>
             <td>@course.Title</td>
 
+       
             <td>
                 <a asp-controller="Courses" asp-action="Enroll" asp-route-studentId="@ViewData["StudentId"]" asp-route-courseId="@course.CoursesId">
                     Enroll

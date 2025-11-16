@@ -47,13 +47,20 @@
 
                     <td>
                         <a asp-controller="Students" asp-action="AddEditStudentForm" asp-route-id="@student.StudentsId"> Edit | </a>
-                        <a asp-controller="Students" asp-action="DeleteStudent" asp-route-id="@student.StudentsId"> Delete</a>
+                        <a asp-controller="Students" asp-action="DeleteStudent" asp-route-id="@student.StudentsId"> Delete </a>
                         
                     </td>
 
                     <td>
+                        
                         <a asp-controller="Courses" asp-action="ChooseCourse"  asp-route-studentId="@student.StudentsId">Choose Courses</a>
                     </td>
+
+                    <td>
+                        <a asp-controller="Students" asp-action="Details" asp-route-id="@student.StudentsId" > Details</a>
+                    </td>
+
+           
                 </tr>
 
             }

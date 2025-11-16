@@ -34,38 +34,26 @@ namespace ContosoUni.Controllers
         public IActionResult ChooseCourse(int studentId)
         {
             ViewData["StudentId"] = studentId;
+            
             var courses = _context.Courses.ToList();
             return View(courses);
         }
 
-        public IActionResult Enroll(int studentId, int courseId)
+        public IActionResult Enroll(int studentId, int courseId )
         {
-
-            var student = _context.Students.Find(studentId);
-            var course = _context.Courses.Find(courseId);
-
-            if (student == null || course == null)
-            {
-                return BadRequest("Invalid StudentId or CourseId");
-            }
 
             var e = new Enrollments
             {
                 StudentsId = studentId,
-                CoursesId = courseId
+                CoursesId = courseId,
+                
             };
 
             _context.Enrollments.Add(e);
             _context.SaveChanges();
 
-            return RedirectToAction("ViewRegisteredStudents");
+            return RedirectToAction("Index");
 
-        }
-
-        public IActionResult ViewRegisteredStudents()
-        {
-            var list=_context.Enrollments.ToList();
-            return View(list);
         }
 
 
@@ -86,23 +74,32 @@ namespace ContosoUni.Controllers
             _context.SaveChanges();
             return RedirectToAction("Index");
         }
-        public IActionResult Courses(Courses model)
+        public IActionResult Courses([Bind("Title, Credits, Enrollments")] Courses model)
         {
-            if (model.CoursesId == 0)
+            if (ModelState.IsValid)
             {
-                _context.Courses.Add(model);
-            }
-            else
-            {
-                _context.Courses.Update(model);
-            }
-           
-            _context.SaveChanges();
+                if (model.CoursesId == 0)
+                {
+                    _context.Courses.Add(model);
+                    
+                }
+                else
+                {
+                    _context.Courses.Update(model);
+                  
+                }
+                _context.SaveChanges();
+                return RedirectToAction("Index");
 
-            return RedirectToAction("Index");
+
+            }
+
+            return RedirectToAction("AddEditCoursesForm");
+           
+
+           
         }
 
-       
 
     }
 }

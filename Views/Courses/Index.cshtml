@@ -7,7 +7,7 @@
 
 
     <div>
-        <h1> Add Courses to the System </h1>
+        <h1> Add/ View Courses </h1>
 
         <a class="btn btn-primary" asp-controller="Courses" asp-action="AddEditCoursesForm"> Add Courses </a>
     </div>
@@ -43,9 +43,6 @@
                         <a asp-controller="Courses" asp-action="DeleteCourse" asp-route-id="@course.CoursesId"> Delete </a>
                     </td>
 
-                    <td>
-                        <a asp-controller="Courses" asp-action="Index" asp-route-id="@course.CoursesId"> Enroll</a>
-                    </td>
 
                 </tr>
             }

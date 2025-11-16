@@ -6,6 +6,7 @@ using ContosoUni.Data;
 using ContosoUni.Models;
 
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 // For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
@@ -38,20 +39,26 @@ namespace ContosoUni.Controllers
             return View(targetRecord);
         }
 
-        public IActionResult AddEditStudent(Students model)
+        public IActionResult AddEditStudent([Bind("FirstName, LastName, Enrollments")]Students model)
         {
-
-            if (model.StudentsId == 0)
+            if (ModelState.IsValid)
             {
-                _context.Students.Add(model);
-            }
-            else
-            {
-                _context.Students.Update(model);
-            }
+                if (model.StudentsId == 0)
+                {
+                    _context.Students.Add(model);
+                }
+                else
+                {
+                    _context.Students.Update(model);
+                }
 
-            _context.SaveChanges();
-            return RedirectToAction("Index");
+
+                _context.SaveChanges();
+                return RedirectToAction("Index");
+            }
+            return RedirectToAction("AddEditStudentForm");
+
+
         }
 
 
@@ -63,7 +70,20 @@ namespace ContosoUni.Controllers
             return RedirectToAction("Index");
         }
 
-      
+        public IActionResult Details(int id )
+        {
+
+            var DetailsList=_context.Students.Include(e => e.Enrollments).ThenInclude(c => c.Course).SingleOrDefault(i => i.StudentsId == id);
+
+            return View(DetailsList);
+
+        }
+
+
+
+
+
+       
     }
 }
 
